@@ -1,0 +1,177 @@
+/* style.css — THE TIDE BELL: deep teal stone, amber lamplight, unease.
+   Author: lolsjjj. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #06141b; }
+body {
+  display: flex; flex-direction: column; height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif; color: #f3e5c3;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 8px 18px; background: linear-gradient(#0d2733, #081b24);
+  border-bottom: 3px solid #c9962e; flex: 0 0 auto; z-index: 5;
+}
+#titleBlock h1 { margin: 0; font-size: 26px; letter-spacing: 3px; color: #ffb454; }
+#objective { margin: 2px 0 0; font-size: 16.5px; font-style: italic; color: #f3e5c3; }
+#hudRight { display: flex; align-items: center; gap: 10px; }
+#timerBox {
+  text-align: center; background: #0a2a1e; border: 2px solid #2e9db8; border-radius: 8px;
+  padding: 2px 14px 4px; min-width: 168px;
+}
+#timerLabel { display: block; font-size: 10.5px; letter-spacing: 1.6px; color: #7fd4e8; }
+#timer { font-size: 30px; font-weight: bold; font-variant-numeric: tabular-nums; color: #bfe8f4; line-height: 1; }
+#timerBox.urgent { border-color: #e4572e; animation: pulse 1s infinite; }
+#timerBox.urgent #timer { color: #ff8a66; }
+@keyframes pulse { 50% { background: #3a1512; } }
+#hud button {
+  font-family: inherit; font-size: 15px; cursor: pointer; color: #f3e5c3;
+  background: #17394a; border: 2px solid #c9962e; border-radius: 8px; padding: 8px 14px;
+}
+#hud button:hover:not(:disabled) { background: #1f4a5f; }
+#hud button:disabled { opacity: 0.45; cursor: not-allowed; border-color: #5b6b70; }
+#hintBtn.ready { background: #6b4a10; animation: pulse 1.6s infinite; }
+
+/* ---------- Stage / room ---------- */
+#stage { position: relative; flex: 1 1 auto; min-height: 0; background: #06141b; }
+#roomWrap { position: absolute; inset: 0; }
+#roomSvg { width: 100%; height: 100%; display: block; }
+.plaque { font: bold 15px Georgia, serif; letter-spacing: 2px; fill: #f3e5c3; paint-order: stroke; stroke: #06141b; stroke-width: 4px; }
+.plaque.small { font-size: 12.5px; }
+.chartTitle { font: bold 23px Georgia, serif; letter-spacing: 2px; fill: #3a2a10; }
+.chartSub { font: bold 14px Georgia, serif; letter-spacing: 4px; fill: #7a2a12; }
+.chartRow { font: bold 17px Georgia, serif; fill: #3a2a10; }
+.chartBig { font: bold 27px Georgia, serif; fill: #7a2a12; }
+.chartNote { font: italic bold 15px Georgia, serif; fill: #7a2a12; }
+.dialDigit { font: bold 26px Georgia, serif; fill: #ffb454; }
+.bellYear { font: bold 21px Georgia, serif; letter-spacing: 3px; fill: #f3e5c3; }
+.plateText { font: bold 15px Georgia, serif; letter-spacing: 1px; fill: #241708; }
+.plateText.small { font-size: 12px; }
+.safeDisplay { font: bold 17px monospace; fill: #7dffb0; letter-spacing: 3px; }
+
+.hotspot { fill: transparent; stroke: transparent; stroke-width: 3; cursor: pointer; }
+.hotspot:hover, .hotspot.focused { fill: rgba(255, 180, 84, 0.16); stroke: #ffb454; stroke-dasharray: 7 5; }
+.hotspotGlint { fill: #ffd98a; opacity: 0.75; pointer-events: none; animation: glint 2.4s infinite; }
+@keyframes glint { 50% { opacity: 0.2; } }
+#hoverLabel {
+  position: absolute; pointer-events: none; z-index: 6; padding: 4px 12px;
+  background: rgba(6, 20, 27, 0.92); border: 2px solid #ffb454; border-radius: 16px;
+  font-size: 16px; font-weight: bold; letter-spacing: 0.5px; color: #ffd98a; white-space: nowrap;
+}
+#examineBar {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 8px; z-index: 4;
+  max-width: 92%; padding: 7px 20px; text-align: center; font-size: 17px; font-style: italic;
+  background: rgba(6, 20, 27, 0.88); border: 2px solid #37505a; border-radius: 10px; color: #f3e5c3;
+}
+#examineBar:empty { display: none; }
+#toast {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 7;
+  padding: 10px 26px; font-size: 20px; font-weight: bold; color: #06141b;
+  background: linear-gradient(#ffd98a, #ffb454); border: 3px solid #6e4f10; border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+}
+
+/* ---------- Scene animation ---------- */
+.rainDrop { animation: rainFall 0.7s linear infinite; }
+@keyframes rainFall { to { transform: translate(-9px, 26px); opacity: 0.1; } }
+.seaWave { animation: waveSlide 3.2s ease-in-out infinite alternate; }
+.seaWave.slow { animation-duration: 4.6s; }
+@keyframes waveSlide { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+.waveLine { animation: waveSlide 2.4s ease-in-out infinite alternate; }
+.lightning { opacity: 0; animation: lightningFlash 7s infinite; }
+@keyframes lightningFlash { 0%, 88%, 92%, 100% { opacity: 0; } 89%, 91% { opacity: 0.95; } }
+.flame { transform-origin: 690px 316px; animation: flicker 0.5s ease-in-out infinite alternate; }
+@keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.07) rotate(2deg); } }
+.lampHalo { animation: haloPulse 2.6s ease-in-out infinite alternate; }
+@keyframes haloPulse { from { opacity: 0.75; } to { opacity: 1; } }
+.hangLamp { transform-origin: 248px 0; animation: sway 4.4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+.bellSwing.ringing { transform-origin: 1068px 0; animation: bellSwing 0.9s ease-in-out; }
+@keyframes bellSwing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(5deg); } 65% { transform: rotate(-5deg); } }
+.tideFill { transition: y 1s linear, height 1s linear; }
+.paintingArt { transition: transform 0.5s ease; }
+.bucketRipple { animation: haloPulse 1.8s ease-in-out infinite alternate; }
+.flareGlow { animation: glint 1.2s infinite; }
+.shake { animation: shakeX 0.45s; }
+@keyframes shakeX { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 45% { transform: translateX(8px); } 70% { transform: translateX(-5px); } }
+
+/* ---------- Inventory ---------- */
+#inventoryBar {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 14px; min-height: 74px;
+  padding: 8px 18px; background: linear-gradient(#081b24, #0d2733); border-top: 3px solid #c9962e; z-index: 5;
+}
+.invLabel { font-size: 14px; font-weight: bold; letter-spacing: 3px; color: #ffb454; }
+.invSlots { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.invSlot {
+  display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: inherit;
+  background: #17394a; color: #f3e5c3; border: 2px solid #37505a; border-radius: 10px; padding: 7px 13px;
+  font-size: 15.5px; font-weight: bold;
+}
+.invSlot:hover { border-color: #ffb454; }
+.invSlot.selected { border-color: #ffb454; background: #6b4a10; box-shadow: 0 0 14px rgba(255,180,84,0.55); }
+.invIcon { font-size: 23px; }
+.invEmpty { font-style: italic; color: #9fb3b8; font-size: 15.5px; }
+
+/* ---------- Panels (dial / keypad / logbook / bell) ---------- */
+#panel {
+  position: absolute; z-index: 8; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(560px, 94%); max-height: 97%; overflow: auto; padding: 16px 30px 18px;
+  background: linear-gradient(#14313f, #0a222c); border: 4px solid #c9962e; border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.75); text-align: center;
+}
+#panel h2 { margin: 0 0 6px; font-size: 27px; letter-spacing: 2px; color: #ffb454; }
+#panel p { font-size: 17px; line-height: 1.45; margin: 8px 0; }
+#panel .closeRow { margin-top: 16px; }
+#panel button {
+  font-family: inherit; cursor: pointer; color: #f3e5c3; background: #17394a;
+  border: 2px solid #c9962e; border-radius: 9px; padding: 9px 18px; font-size: 16px; font-weight: bold;
+}
+#panel button:hover { background: #1f4a5f; }
+.dialRow { display: flex; justify-content: center; gap: 26px; margin: 10px 0 4px; }
+.dial { text-align: center; }
+.dial button { width: 54px; padding: 2px 0; font-size: 18px; }
+.dialFace {
+  width: 62px; height: 62px; margin: 4px auto; border-radius: 50%; line-height: 62px;
+  background: #241708; border: 5px solid #c9962e; font-size: 36px; font-weight: bold; color: #ffb454;
+}
+.keypadDisplay {
+  font: bold 40px monospace; letter-spacing: 14px; color: #7dffb0; background: #0a2a1e;
+  border: 3px solid #2e9db8; border-radius: 10px; padding: 8px 0 8px 14px; margin: 12px auto; width: 300px;
+}
+.keypadGrid { display: grid; grid-template-columns: repeat(3, 84px); gap: 10px; justify-content: center; margin: 12px 0; }
+.keypadGrid button { font-size: 27px; padding: 13px 0; }
+.logPage {
+  text-align: left; background: #e8d9ae; color: #3a2a10; border-radius: 6px;
+  padding: 12px 22px; font-size: 17px; line-height: 1.45; box-shadow: inset 0 0 40px rgba(122,90,40,0.35);
+}
+.logPage b { color: #7a2a12; }
+.bellBtns { display: flex; gap: 18px; justify-content: center; margin: 16px 0; }
+.bellBtns button { font-size: 21px; padding: 16px 30px; }
+.bellDots { font-size: 26px; letter-spacing: 10px; color: #ffb454; min-height: 34px; }
+.panelError { color: #ff8a66; font-weight: bold; min-height: 24px; }
+
+/* ---------- Overlays (intro / endings) ---------- */
+#overlay {
+  position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 14, 19, 0.78); padding: 20px;
+}
+#overlay[hidden] { display: none; }
+.overlayCard {
+  max-width: 680px; width: 100%; text-align: center; padding: 30px 42px;
+  background: linear-gradient(#14313f, #081b24); border: 4px solid #c9962e; border-radius: 18px;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.8);
+}
+.overlayCard h2 { margin: 0 0 10px; font-size: 38px; letter-spacing: 3px; color: #ffb454; }
+.overlayCard p { font-size: 18.5px; line-height: 1.55; margin: 10px 0; }
+.overlayCard button {
+  font-family: inherit; cursor: pointer; margin-top: 16px; font-size: 20px; font-weight: bold;
+  color: #06141b; background: linear-gradient(#ffd98a, #ffb454); border: 3px solid #6e4f10;
+  border-radius: 12px; padding: 13px 34px;
+}
+.scoreTable { margin: 16px auto 4px; border-collapse: collapse; font-size: 18px; }
+.scoreTable td { padding: 5px 22px; text-align: left; }
+.scoreTable td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.scoreTable .totalRow td { border-top: 2px solid #c9962e; font-weight: bold; color: #ffb454; font-size: 21px; }
+#srStatus { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

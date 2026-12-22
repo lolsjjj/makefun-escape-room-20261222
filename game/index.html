@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE TIDE BELL — escape the lamp room</title>
+<meta name="description" content="One lighthouse lamp room, three chained locks, twelve minutes before the tide takes the stair. Every code is hidden in plain sight.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="hud">
+  <div id="titleBlock">
+    <h1>🔔 THE TIDE BELL</h1>
+    <p id="objective" role="status"></p>
+  </div>
+  <div id="hudRight">
+    <div id="timerBox" title="Time until the tide takes the stair">
+      <span id="timerLabel">TIDE TAKES THE STAIR IN</span>
+      <span id="timer">12:00</span>
+    </div>
+    <button id="hintBtn" disabled>Hint in 45s</button>
+    <button id="muteBtn" title="Toggle sound">🔊</button>
+    <button id="restartBtn" title="Restart the room">↺ Restart</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div id="roomWrap"></div>
+  <div id="hoverLabel" hidden></div>
+  <div id="toast" hidden></div>
+  <div id="examineBar" role="status"></div>
+  <section id="panel" hidden></section>
+  <section id="overlay" hidden></section>
+</main>
+
+<footer id="inventoryBar"></footer>
+<p id="srStatus" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
